@@ -1,27 +1,27 @@
 export const partnars = [
   {
     id: 1,
-    img: "/img/partners/partner_logo_1.png",
+    img: "/img/products/netflix.png",
     link: "#",
   },
   {
     id: 2,
-    img: "/img/partners/partner_logo_2.png",
+    img: "/img/products/adobe.png",
     link: "#",
   },
   {
     id: 3,
-    img: "/img/partners/partner_logo_3.png",
+    img: "/img/products/openai.png",
     link: "#",
   },
   {
     id: 4,
-    img: "/img/partners/partner_logo_4.png",
+    img: "/img/products/netflix.png",
     link: "#",
   },
   {
     id: 5,
-    img: "/img/partners/partner_logo_5.png",
+    img: "/img/products/adobe.png",
     link: "#",
   },
 ];
