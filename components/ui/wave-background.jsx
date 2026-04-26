@@ -20,32 +20,34 @@ export function Waves({
   const activeRef = useRef(true)   // pause when offscreen
 
   useEffect(() => {
-    if (!containerRef.current || !svgRef.current) return
+    const container = containerRef.current;
+    if (!container || !svgRef.current) return;
 
-    noiseRef.current = createNoise2D()
-    setSize()
-    setLines()
+    noiseRef.current = createNoise2D();
+    setSize();
+    setLines();
 
     // pause animation when hero scrolls out of view
     const observer = new IntersectionObserver(
       ([entry]) => { activeRef.current = entry.isIntersecting },
       { threshold: 0 }
-    )
-    observer.observe(containerRef.current)
+    );
+    observer.observe(container);
 
-    window.addEventListener('resize', onResize)
-    window.addEventListener('mousemove', onMouseMove)
-    containerRef.current.addEventListener('touchmove', onTouchMove, { passive: false })
-    rafRef.current = requestAnimationFrame(tick)
+    window.addEventListener('resize', onResize);
+    window.addEventListener('mousemove', onMouseMove);
+    container.addEventListener('touchmove', onTouchMove, { passive: false });
+    rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current)
-      observer.disconnect()
-      window.removeEventListener('resize', onResize)
-      window.removeEventListener('mousemove', onMouseMove)
-      containerRef.current?.removeEventListener('touchmove', onTouchMove)
-    }
-  }, [])
+      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      observer.disconnect();
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMouseMove);
+      container?.removeEventListener('touchmove', onTouchMove);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const setSize = () => {
     if (!containerRef.current || !svgRef.current) return
